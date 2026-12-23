@@ -2,9 +2,7 @@
 
 A realtime multi-user chat room built with **Node.js, Express and Socket.IO**. Pick a name, join the room, and talk with everyone online.
 
-**Live demo:** TODO add link (free hosts may take about a minute to wake up)
-
-<!-- TODO: add a screenshot or GIF, e.g. docs/demo.gif -->
+**Live demo:** https://a-chat-2zcc.onrender.com/
 
 ## Features
 
@@ -25,7 +23,7 @@ Node.js 18+, Express 4, Socket.IO 4, vanilla JavaScript on the client.
 ## Run it
 
 ```bash
-git clone TODO-your-repo-url
+git clone https://github.com/M-Ali-Raza/A-Chat
 cd a-chat
 npm install
 npm start          # http://localhost:3000
