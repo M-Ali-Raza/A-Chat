@@ -1,0 +1,76 @@
+:root {
+    --blue: #5e5edd;
+    --blue-dark: #4747c2;
+    --cream: #f5e9d4;
+    --ink: #1f1f2e;
+    --line: #d8cdb8;
+    --font: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body { font-family: var(--font); color: var(--ink); background: var(--cream); }
+:focus-visible { outline: 3px solid #f6a800; outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Join screen */
+.join { min-height: 100dvh; display: grid; place-items: center; padding: 20px; background: var(--blue); }
+.join-card { width: 100%; max-width: 380px; padding: 28px; background: #fff; border-radius: 16px; display: grid; gap: 8px; }
+.join-card h1 { color: var(--blue); }
+.join-card label { font-weight: 600; margin-top: 12px; }
+.join-card input { padding: 12px; font: 1rem var(--font); border: 2px solid var(--blue); border-radius: 10px; }
+.join-error { min-height: 1.3em; color: #b3261e; font-size: 0.9rem; }
+.primary { padding: 12px; border: 0; border-radius: 10px; background: var(--blue); color: #fff; font: 700 1rem var(--font); cursor: pointer; }
+.primary:hover { background: var(--blue-dark); }
+
+/* App shell */
+.app { height: 100dvh; display: grid; grid-template-rows: auto auto 1fr; grid-template-columns: 1fr; }
+.app-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px; background: var(--blue); color: #fff;
+}
+.app-header h1 { font-size: 1.4rem; }
+.app-header p { font-size: 0.85rem; opacity: 0.9; }
+.icon-btn { background: none; border: 1px solid #ffffff88; color: #fff; padding: 6px 12px; border-radius: 8px; font: 0.85rem var(--font); cursor: pointer; }
+
+/* Mobile tabs */
+.tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--blue); padding: 0 12px; gap: 6px; }
+.tabs button {
+    padding: 8px; border: 0; border-radius: 10px 10px 0 0; cursor: pointer;
+    background: transparent; color: #fff; font: 700 0.95rem var(--font);
+}
+.tabs button[aria-pressed="true"] { background: var(--cream); color: var(--blue); }
+
+/* Panels */
+.users { overflow-y: auto; padding: 12px 16px; background: #fff; border-right: 1px solid var(--line); }
+.users ul { list-style: none; display: grid; gap: 4px; }
+.users li { padding: 10px 12px; border-radius: 8px; font-weight: 600; }
+.users li:nth-child(odd) { background: #f4f3ff; }
+
+.chat { min-height: 0; display: flex; flex-direction: column; }
+.messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+
+.message { max-width: min(75%, 520px); padding: 8px 12px; border-radius: 12px; overflow-wrap: anywhere; }
+.message .meta { font-size: 0.75rem; opacity: 0.8; margin-bottom: 2px; }
+.mine { align-self: flex-end; background: var(--blue); color: #fff; border-bottom-right-radius: 4px; }
+.theirs { align-self: flex-start; background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.system { align-self: center; max-width: 90%; background: #e7dcc6; font-size: 0.85rem; padding: 4px 12px; border-radius: 999px; }
+
+.composer { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--cream); }
+.composer input { flex: 1; min-width: 0; padding: 12px 14px; font: 1rem var(--font); border: 2px solid var(--blue); border-radius: 999px; background: #fff; }
+.send-btn { width: 48px; border: 0; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.send-btn:hover { background: var(--blue-dark); }
+
+/* Phones: one panel at a time */
+@media (max-width: 719px) {
+    .app[data-view="chat"] .users { display: none; }
+    .app[data-view="users"] .chat { display: none; }
+}
+
+/* Larger screens: sidebar + chat, tabs hidden */
+@media (min-width: 720px) {
+    .app { grid-template-columns: 280px 1fr; grid-template-rows: auto 1fr; }
+    .app-header { grid-column: 1 / -1; }
+    .tabs { display: none; }
+}

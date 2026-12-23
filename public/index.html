@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A-Chat | Realtime chat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="/socket.io/socket.io.js"></script>
+    <script defer src="js/client.js"></script>
+</head>
+<body>
+    <div class="join" id="join">
+        <form class="join-card" id="join-form" novalidate>
+            <h1>A-Chat</h1>
+            <p>Realtime chat. Pick a name to join.</p>
+            <label for="join-name">Your name</label>
+            <input id="join-name" type="text" maxlength="20" autocomplete="nickname" required>
+            <p class="join-error" id="join-error" role="alert"></p>
+            <button class="primary" type="submit">Join chat</button>
+        </form>
+    </div>
+
+    <div class="app" id="app" data-view="chat" hidden>
+        <header class="app-header">
+            <div>
+                <h1>A-Chat</h1>
+                <p>Realtime chat application</p>
+            </div>
+            <button class="icon-btn" id="mute" type="button" aria-pressed="false">Sound on</button>
+        </header>
+
+        <div class="tabs" role="group" aria-label="View">
+            <button type="button" id="tab-chat" aria-pressed="true">Chat</button>
+            <button type="button" id="tab-users" aria-pressed="false">Users <span id="user-count">0</span></button>
+        </div>
+
+        <aside class="users" aria-label="Online users">
+            <ul id="user-list"></ul>
+        </aside>
+
+        <main class="chat">
+            <div class="messages" id="messages" role="log" aria-live="polite"></div>
+            <form class="composer" id="send-container" autocomplete="off">
+                <label class="sr-only" for="messageInp">Message</label>
+                <input type="text" id="messageInp" maxlength="500" placeholder="Enter your message" required>
+                <button class="send-btn" type="submit" aria-label="Send message">
+                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg>
+                </button>
+            </form>
+        </main>
+    </div>
+</body>
+</html>
