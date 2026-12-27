@@ -68,3 +68,7 @@ Works on any Node host. On Render, use build command `npm install` and start com
 - Never trusting client input on the server, even in a small app
 - Acknowledgement callbacks for request-and-response style flows over sockets
 - Handling reconnection so users are not silently dropped
+
+## Asset credits
+
+All images, the animated GIF and all sounds in this project were AI generated.
